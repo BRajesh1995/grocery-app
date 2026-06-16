@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #53B175;
+  --color-primary-dark: #489c67;
+  --color-primary-light: #ecf7f0;
+  --color-brandDark: #181725;
+  --color-brandGray: #7C7C7C;
+  --color-brandLightGray: #F2F3F2;
+  --color-borderGray: #E2E2E2;
+  --font-sans: 'Outfit', 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FCFCFC] text-brandDark font-sans antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom horizontal scroll config without scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom animation for skeleton loading pulse */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .4;
+  }
+}
+.animate-pulse-slow {
+  animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Toast progress bar countdown */
+@keyframes shrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+.animate-shrink {
+  animation: shrink 3s linear forwards;
+}
